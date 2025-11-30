@@ -1,7 +1,7 @@
 # -----------------------------
 # 1) Build Stage
 # -----------------------------
-FROM node:18-alpine AS build
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
@@ -20,7 +20,7 @@ RUN pnpm run build
 # -----------------------------
 # 2) Production Stage
 # -----------------------------
-FROM node:18-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
@@ -29,7 +29,7 @@ RUN corepack enable
 # 只装 prod 依赖
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --prod --frozen-lockfile
-
+ENV NODE_ENV=production
 # 拷贝构建产物与 server.js
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/server.js ./server.js
